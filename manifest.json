@@ -1,0 +1,1 @@
+{"name": "ENGLISH QUEST", "short_name": "EQ", "start_url": "./index.html", "display": "standalone", "background_color": "#151328", "theme_color": "#24203d", "lang": "ja", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
