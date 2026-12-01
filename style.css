@@ -31,3 +31,5 @@ html[data-theme=light] :is(h2,h3){color:#62471d}html[data-theme=light] main[data
 @media(prefers-color-scheme:light){html[data-theme=system] :is(h2,h3){color:#62471d}html[data-theme=system] main[data-tab="ホーム"] section:first-of-type{background:#fff;border-color:#b8c5d6}html[data-theme=system] nav button.active{color:#183f65}html[data-theme=system] .home-welcome :is(h2,small){color:#fff}html[data-theme=system] .quiz-meta select{background:#fff;color:#202b40}html[data-theme=system] .unknown-card{color:#465873}}
 
 .daily-dialog{box-sizing:border-box;width:min(92vw,480px);max-height:85dvh;overflow:auto;border:1px solid #b99a62;border-radius:18px;padding:16px;background:#202c40;color:#fff;z-index:1000}.daily-dialog::backdrop{background:rgba(0,0,0,.72)}.daily-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.daily-heading h2{font-size:1.2em;margin:0}.daily-dialog section{margin:12px 0}.daily-dialog button{margin:4px}.daily-open{overflow:hidden}.daily-shortcut button{width:100%}
+
+.scene-5{background:linear-gradient(145deg,#fff1b9,#87b6e4)}.scene-6{background:linear-gradient(145deg,#fce4ee,#c4b4e8)}
