@@ -1,5 +1,5 @@
-const CACHE='english-quest-100';const ASSETS=['./index.html','./style.css','./app.js','./data.js','./manifest.json','./offline.js','./icon.svg',...Array.from({length:10},(_,i)=>`./art/${Math.floor(i/2)}-${i%2}.webp`)];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
+const CACHE='english-quest-101';const ASSETS=['./index.html','./style.css','./app.js','./data.js','./manifest.json','./offline.js','./icon.svg',...Array.from({length:10},(_,i)=>`./art/${Math.floor(i/2)}-${i%2}.webp`)];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('english-quest-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const staticUrls=new Set(ASSETS.filter(a=>a!=='./index.html').map(a=>new URL(a,self.registration.scope).href));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(CACHE);if(staticUrls.has(e.request.url)){const hit=await c.match(e.request);if(hit)return hit;}try{const r=await fetch(e.request);if(r.ok||e.request.mode!=='navigate')return r;}catch{}return (await c.match(e.request))||(e.request.mode==='navigate'?await c.match('./index.html'):null)||Response.error();})());});
