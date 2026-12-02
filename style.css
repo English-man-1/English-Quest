@@ -60,3 +60,5 @@ html[data-theme=light] :is(h2,h3){color:#62471d}html[data-theme=light] main[data
 .summon110{text-align:center;background:#172339;color:#f5d68b;border-radius:16px}.magic110{font-size:90px;animation:magic110 1.3s ease-out}@keyframes magic110{from{transform:rotate(-150deg) scale(.2);opacity:.1}to{transform:rotate(0) scale(1);opacity:1}}[data-partner-effects=off] .partner-hero *{animation:none!important}[data-lightweight=on] *{animation:none!important;transition:none!important}
 
 .event-banner{padding:0;overflow:hidden}.event-banner-button{width:100%;padding:0;display:block;overflow:hidden;border-radius:12px}.event-banner-button img,.event-cover{display:block;width:100%;height:auto;object-fit:contain}.event-banner-button span{display:block;padding:10px}.event-question{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}.event-choice{display:block;width:100%;margin:8px 0;text-align:left}.event-choice:disabled{opacity:.85}
+
+.item-dex-row{border-bottom:1px solid rgba(150,150,150,.25);padding:8px 0}.item-dex-row:last-child{border-bottom:0}
