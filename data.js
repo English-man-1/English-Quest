@@ -134,3 +134,6 @@ QUESTIONS.push(...[["英文法", "She ___ tennis every Sunday.", ["play", "plays
 QUESTION_LEVELS.push(...[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
 
 CHARACTERS.push(["ミュウル",2,"セレスティ","星屑の導き","星巡りの叡智","🐈"],["パピル",3,"グリモア","知識の断片","無限の叡智","🐉"]);
+
+// Character background palettes: [highlight, base], indexed by character ID. Add a pair for each new character.
+const CHARACTER_PALETTES=[["#f2a25c", "#7e2935"], ["#80dceb", "#235785"], ["#c3db86", "#365e39"], ["#e5d4ff", "#514480"], ["#aa8de6", "#27234c"], ["#fff1b9", "#87b6e4"], ["#fce4ee", "#c4b4e8"], ["#f5a49c", "#8c3947"], ["#f6c6df", "#80aa76"], ["#a7e5ef", "#426d9b"], ["#ffe4b6", "#c58ab1"], ["#e6faff", "#6096c8"], ["#f6c6eb", "#716ac2"], ["#ffd18a", "#57416c"], ["#82d9ec", "#24558b"], ["#d8c8ff", "#43477d"], ["#e8d5a2", "#72528a"]];

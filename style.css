@@ -38,3 +38,5 @@ html[data-theme=light] :is(h2,h3){color:#62471d}html[data-theme=light] main[data
 .character-placeholder{font-size:clamp(48px,12vw,100px);display:inline-block;padding:12px}
 
 .serial-panel form{display:grid;gap:10px}.serial-panel input{width:100%;box-sizing:border-box;min-height:44px}.serial-panel form button{margin:0}.serial-success{font-weight:bold;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:14px;animation:serial-pop .3s ease-out}.serial-error{font-weight:bold;color:var(--ink)}@keyframes serial-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.serial-success{animation:none}}
+
+.character-scene{background:radial-gradient(ellipse at 50% 80%,var(--scene-glow,transparent),transparent 52%),radial-gradient(ellipse at 45% 40%,var(--scene-light,#93b8df),transparent 75%),linear-gradient(145deg,var(--scene-base,#465777),#172337);background-color:var(--scene-base,#465777)}.summon-art{display:block;max-width:240px;height:180px;border-radius:12px;overflow:hidden}.character-scene.dex-silhouette{background:linear-gradient(145deg,#596779,#263244)}
