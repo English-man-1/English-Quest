@@ -1,4 +1,4 @@
-const CACHE='english-quest-109-calendar';const ASSETS=['./index.html','./style.css?v=109','./app.js?v=109','./data.js?v=109','./manifest.json','./offline.js?v=109','./icon.svg',...Array.from({length:34},(_,i)=>`./art/${Math.floor(i/2)}-${i%2}.webp`)];
+const CACHE='english-quest-110-major-r2';const ASSETS=['./index.html','./style.css?v=110','./app.js?v=110','./data.js?v=110','./manifest.json','./offline.js?v=110','./icon.svg',...Array.from({length:44},(_,i)=>`./art/${Math.floor(i/2)}-${i%2}.webp`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('english-quest-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const staticUrls=new Set(ASSETS.filter(a=>a!=='./index.html').map(a=>new URL(a,self.registration.scope).href));
