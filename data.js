@@ -143,3 +143,5 @@ CHARACTER_PALETTES.push(...[["#f3a65c", "#7e2935"], ["#ffd4e5", "#9f568c"], ["#a
 
 CHARACTERS.push(["ガルド",3,"ガルディオン","鉄壁の守護","蒼鋼の守護神","🐢"]);
 CHARACTER_PALETTES.push(["#6cadd0","#263c55"]);
+CHARACTERS.push(['ピクス',2,'ノクス','夜の知恵','暗夜の叡智','🦇'],['ゼフィル',5,'ゼフィロード','天風の導き','蒼天神龍の祝福','🐉']);
+CHARACTER_PALETTES.push(['#9e62cf','#241637'],['#8ddcc7','#235b58']);
