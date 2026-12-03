@@ -195,3 +195,5 @@ const EXTRA_LISTENING_ROWS=[["The red notebook is mine, but the green one belong
 const EXTRA_LISTENING_LEVELS=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3];
 for(let i=0;i<EXTRA_LISTENING_ROWS.length;i++){const r=EXTRA_LISTENING_ROWS[i];QUESTIONS.push(["リスニング",r[1],r[2],r[3],r[0]+" ／ "+r[4]]);QUESTION_LEVELS.push(EXTRA_LISTENING_LEVELS[i]);}
 function listeningRowForId(id){return id>=EXTRA_LISTENING_START?EXTRA_LISTENING_ROWS[id-EXTRA_LISTENING_START]:LISTENING_ROWS[id-LISTENING_START];}
+
+CHARACTERS.push(["クマル",4,"クマル（師範）","努力の一歩","師範の教え","🐻"]);
