@@ -349,3 +349,13 @@ s.profile=profileData();save();
 render();
 try{if(localStorage.getItem('eq-daily-popup-day')!==day()){showDaily(s.loginDates.includes(day())?'missions':'login');localStorage.setItem('eq-daily-popup-day',day())}}catch(e){console.warn('Daily overview unavailable',e)}
 
+
+window.eqApplyAdminGrant=function(id,kind,amount){
+ if(!['coins','stones','tickets'].includes(kind)||!Number.isSafeInteger(amount)||amount<1||amount>100000)throw Error('Invalid grant');
+ s.adminApplied??={};
+ if(s.adminApplied[id])return;
+ const old=s[kind]||0;
+ s[kind]=old+amount;s.adminApplied[id]=true;
+ try{save()}catch(e){s[kind]=old;delete s.adminApplied[id];throw e}
+ render();
+};
