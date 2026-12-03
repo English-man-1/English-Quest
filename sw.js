@@ -1,4 +1,4 @@
-const CACHE='english-quest-118-artfix';const ASSETS=['./index.html','./style.css?v=118','./app.js?v=118','./data.js?v=118','./manifest.json','./offline.js?v=116','./icon.svg','./art/christmas-2026.webp','./art/dojo.webp',...Array.from({length:102},(_,i)=>`./art/${Math.floor(i/2)}-${i%2}.webp`)];
+const CACHE='english-quest-119release1';const ASSETS=['./index.html','./style.css?v=119','./app.js?v=119release1','./dictionary-meta.js?v=119release1','./data.js?v=119release1','./manifest.json','./offline.js?v=116','./icon.svg','./art/christmas-2026.webp','./art/dojo.webp',...Array.from({length:102},(_,i)=>`./art/${Math.floor(i/2)}-${i%2}.webp`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('english-quest-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const staticUrls=new Set(ASSETS.filter(a=>a!=='./index.html').map(a=>new URL(a,self.registration.scope).href));
