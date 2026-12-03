@@ -200,3 +200,5 @@ CHARACTERS.push(["クマル",4,"クマル（師範）","努力の一歩","師範
 
 QUESTIONS.push(...[["単語", "adaptable", ["適応力のある", "一時的な", "静かな", "偶然の"], 0, "Children are often adaptable. 子どもは適応力があることが多い。"], ["単語", "adoption", ["輸送", "採用、養子縁組", "境界", "予算"], 1, "The adoption of new technology takes time. 新技術の採用には時間がかかる。"], ["単語", "effectiveness", ["輸送", "境界", "有効性", "予算"], 2, "We measured the effectiveness of the program. 私たちはその計画の有効性を測定した。"], ["単語", "contributor", ["輸送", "境界", "予算", "貢献者"], 3, "Each contributor shared an idea. 各貢献者がアイデアを共有した。"], ["単語", "unaware", ["気づいていない", "一時的な", "静かな", "偶然の"], 0, "She was unaware of the change. 彼女はその変化に気づいていなかった。"]]);
 QUESTION_LEVELS.push(...[3, 3, 3, 3, 2]);
+
+CHARACTERS.push(['天麒麟',5,'皇麒麟','天の導き','麒麟の叡智','麒麟'],['獅皇',5,'天帝獅皇','獅子の誇り','天帝の威光','獅子']);
