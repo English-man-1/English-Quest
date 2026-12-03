@@ -33,4 +33,13 @@ async function addAdmin(panel,account){
     }catch(e){msg.textContent='付与できませんでした: '+(e.code||e.message)}
     finally{b.disabled=false}
   };
+  const eh=document.createElement('h3');eh.textContent='管理者専用・即時進化';panel.append(eh);
+  const es=document.createElement('select'), preview=document.createElement('div'), eb=document.createElement('button'), em=document.createElement('p');
+  eb.textContent='即時進化する';panel.append(es,preview,eb,em);
+  const targets=window.eqAdminEvolutionTargets();
+  for(const t of targets){const o=document.createElement('option');o.value=String(t.i);o.textContent=t.name;es.append(o)}
+  function previewTarget(){const t=targets.find(t=>String(t.i)===es.value);preview.innerHTML=t?t.art:'';preview.style.maxWidth='100px';eb.disabled=!t;}
+  es.onchange=previewTarget;previewTarget();if(!targets.length)em.textContent='未進化の所持キャラクターがいません';
+  eb.onclick=async()=>{const t=targets.find(t=>String(t.i)===es.value);if(!t||user!==account||!confirm(t.name+'を即時進化しますか？'))return;eb.disabled=true;try{await getDocFromServer(ref);const id=doc(collection(db,'admin')).id;await setDoc(doc(db,'admin','evolve-'+id),{uid:account.uid,kind:'evolution',character:t.i,createdAt:serverTimestamp()});if(user!==account)throw Error('認証が変更されました');window.eqApplyAdminEvolution(t.i);if(panel.isConnected)paint();}catch(e){em.textContent='進化できませんでした: '+(e.code||e.message);eb.disabled=false;}};
+
 }
