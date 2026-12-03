@@ -62,3 +62,5 @@ html[data-theme=light] :is(h2,h3){color:#62471d}html[data-theme=light] main[data
 .event-banner{padding:0;overflow:hidden}.event-banner-button{width:100%;padding:0;display:block;overflow:hidden;border-radius:12px}.event-banner-button img,.event-cover{display:block;width:100%;height:auto;object-fit:contain}.event-banner-button span{display:block;padding:10px}.event-question{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}.event-choice{display:block;width:100%;margin:8px 0;text-align:left}.event-choice:disabled{opacity:.85}
 
 .item-dex-row{border-bottom:1px solid rgba(150,150,150,.25);padding:8px 0}.item-dex-row:last-child{border-bottom:0}
+
+button.study-start{display:block;width:100%;margin:12px 0 8px;padding:15px 12px;background:#315e8b;color:#fff;border:1px solid #315e8b;font-weight:700;border-radius:12px;}button.study-start:disabled{opacity:.5;}
