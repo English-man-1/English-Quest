@@ -350,12 +350,13 @@ render();
 try{if(localStorage.getItem('eq-daily-popup-day')!==day()){showDaily(s.loginDates.includes(day())?'missions':'login');localStorage.setItem('eq-daily-popup-day',day())}}catch(e){console.warn('Daily overview unavailable',e)}
 
 
+window.eqAdminBalances=()=>({coins:s.coins,stones:s.stones,tickets:(s.pendingFriends||[]).length});
 window.eqApplyAdminGrant=function(id,kind,amount){
  if(!['coins','stones','tickets'].includes(kind)||!Number.isSafeInteger(amount)||amount<1||amount>100000)throw Error('Invalid grant');
- s.adminApplied??={};
- if(s.adminApplied[id])return;
- const old=s[kind]||0;
- s[kind]=old+amount;s.adminApplied[id]=true;
- try{save()}catch(e){s[kind]=old;delete s.adminApplied[id];throw e}
- render();
+ s.adminApplied??={}; if(s.adminApplied[id])return window.eqAdminBalances();
+ const old=s[kind],pending=(s.pendingFriends||[]).slice(),seq=s.rewardSequence;
+ if(kind==='tickets'){s.pendingFriends??=[];for(let j=0;j<amount;j++)s.pendingFriends.push(0);s.rewardSequence=(s.rewardSequence||0)+amount;s.tickets=s.pendingFriends.length;}else{s[kind]=(Number(old)||0)+amount;}
+ s.adminApplied[id]=true;
+ try{save()}catch(e){s[kind]=old;s.pendingFriends=pending;s.rewardSequence=seq;delete s.adminApplied[id];throw e}
+ return window.eqAdminBalances();
 };
