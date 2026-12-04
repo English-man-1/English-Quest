@@ -29,3 +29,6 @@ img.item-frame-preview123{position:static!important;inset:auto!important;transfo
 
 .dict-audio126{background:#142033;color:#eef2fa;border-radius:12px;padding:12px;margin-top:14px}.dict-audio-buttons126{display:flex;gap:8px}.dict-audio-buttons126 button{flex:1}.dict-audio126 input[type=checkbox]{width:auto;display:inline-block}
 .dict-blank126{display:inline-block!important;width:auto!important;min-width:64px;min-height:40px;padding:5px 9px;margin:3px;vertical-align:middle;overflow-wrap:anywhere}.dict-blank126.active{outline:2px solid #c9a65a;outline-offset:2px}
+
+.expedition-dest128.locked{opacity:.65}.expedition-dest128 button:disabled{opacity:.65}
+.exp-home128{position:relative}.exp-badge128{position:absolute;top:2px;right:3px;background:#b72b39;color:white;border-radius:12px;min-width:18px;padding:1px 4px;font-size:11px}.exp-badge128[hidden]{display:none}
