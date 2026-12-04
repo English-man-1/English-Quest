@@ -22,3 +22,10 @@ img.item-frame-preview123{position:static!important;inset:auto!important;transfo
 .roster-grid .roster-card>.gold{white-space:nowrap;font-size:clamp(10px,3.3vw,17px);line-height:1.3;}
 .roster-grid .roster-card>small{display:block;min-height:1.3em;line-height:1.3;font-size:clamp(10px,2.8vw,13px);}
 .party120.character-scene > button > img.character-image{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;}
+
+.dictation126 label{display:block;margin:12px 0}.dictation126 select{display:block;width:100%;padding:10px;margin-top:5px;font:inherit}.dictation126 button:disabled{opacity:.55}.dictation126 [hidden]{display:none!important}
+
+.dict-keyboard126{background:#142033;color:#eef2fa;border-radius:12px;padding:10px;margin-top:14px}.dict-answer126{background:#0c1626;border:1px solid #64748b;border-radius:8px;min-height:72px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}.dict-caret126{color:#eacb88}.dict-row126{display:flex;justify-content:center;gap:3px;margin:5px 0}.dict-row126 button{flex:1;min-width:0;min-height:44px;padding:0 2px;margin:0;background:#3b4b63;color:#fff;border:1px solid #64748b;border-radius:6px;font-size:16px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.dict-row126 .dict-space126{flex:4}.dict-row126 button:active{background:#a88c53;color:#142033}
+
+.dict-audio126{background:#142033;color:#eef2fa;border-radius:12px;padding:12px;margin-top:14px}.dict-audio-buttons126{display:flex;gap:8px}.dict-audio-buttons126 button{flex:1}.dict-audio126 input[type=checkbox]{width:auto;display:inline-block}
+.dict-blank126{display:inline-block!important;width:auto!important;min-width:64px;min-height:40px;padding:5px 9px;margin:3px;vertical-align:middle;overflow-wrap:anywhere}.dict-blank126.active{outline:2px solid #c9a65a;outline-offset:2px}
