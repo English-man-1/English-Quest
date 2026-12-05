@@ -366,6 +366,7 @@ function dojoDay(t=Date.now()){return new Date(t+9*3600000).toISOString().slice(
 function dojoData(){return s.dojo??={days:{},run:null,claimed:[]}}
 function dojoStreak(d=dojoData()){let n=0,t=Date.now();if(!d.days[dojoDay(t)])t-=86400000;while(d.days[dojoDay(t)]){n++;t-=86400000}return n}
 function dojoReward(k){return k<=10?[100,0,0]:k<=15?[300,0,0]:k<=20?[300,2,0]:k<=25?[300,5,0]:k<=29?[500,8,0]:[500,8,3]}
+function towerBanner130(){return `<section class="event-banner"><button class="event-banner-button" onclick="go('知識の塔')"><img src="art/tower130.webp" alt="知識の塔"><span>知識の塔　挑戦する ›</span></button></section>`;}
 function dojoBanner(){return `<section class="event-banner"><button class="event-banner-button" onclick="go('デイリーチャレンジ')"><img src="art/dojo.webp" alt="デイリーチャレンジ"><span>毎日の修行　${dojoData().days[dojoDay()]?'クリア済み':'挑戦する'} ›</span></button></section>`}
 function dojoStart(){const d=dojoData(),date=dojoDay();if(d.days[date]||d.run?.date===date)return;const take=(type,n)=>{const seen=new Set();return shuffleListen(QUESTIONS.map((q,i)=>i).filter(i=>QUESTIONS[i][0]===type&&[1,2].includes(QUESTION_LEVELS[i])&&(i<EVENT_QUESTION_START||i>=EVENT_QUESTION_END))).filter(i=>{let key=QUESTIONS[i][1];if(seen.has(key))return false;seen.add(key);return true}).slice(0,n)};const ids=[...take('単語',15),...take('熟語',10),...take('リスニング',5)];if(ids.length!==30)return alert('問題数が不足しています');d.run={date,ids,answers:Array(30).fill(null),choices:ids.map(()=>shuffleListen([0,1,2,3])),pos:0,start:Date.now()};save();render()}
 function dojoAudio(){const r=dojoData().run;if(!r||!audioSupported())return;const id=r.ids[r.pos],row=listeningRowForId(id);if(!row)return;stopAudio();let u=new SpeechSynthesisUtterance(row[0]);u.lang=audioPrefs.lang;u.rate=audioPrefs.rate;speechSynthesis.speak(u)}
@@ -400,7 +401,7 @@ document.body.classList.toggle('boss-active124',(tab==='ボスバトル'&&!!boss
 if(tab==='イベント一覧')main.innerHTML='<h2>イベント</h2>'+btn('← 学習へ',"go('学習')")+menu120('期間限定イベント','LIMITED EVENT',"go('期間限定一覧')",'#a980bd')+menu120('恒常イベント','PERMANENT EVENT',"go('恒常一覧')",'#a47b30')+menu120('ボスバトル','BOSS BATTLE',"go('ボス一覧')",'#b65c50');
 if(tab==='期間限定一覧')main.innerHTML=btn('← イベント',"go('イベント一覧')")+'<h2>期間限定イベント</h2>'+eventBanner()+encourageBanner130();
 if(tab==='応援イベント')main.innerHTML=encouragePage130();
-if(tab==='恒常一覧')main.innerHTML=btn('← イベント',"go('イベント一覧')")+'<h2>恒常イベント</h2>'+dojoBanner()+menu120('知識の塔','KNOWLEDGE TOWER',"go('知識の塔')",'#7862a8');
+if(tab==='恒常一覧')main.innerHTML=btn('← イベント',"go('イベント一覧')")+'<h2>恒常イベント</h2>'+dojoBanner()+towerBanner130();
 if(tab==='知識の塔')main.innerHTML=towerPage130();
 if(tab==='ボス一覧')main.innerHTML=btn('← イベント',"go('イベント一覧')")+'<h2>ボスバトル</h2>'+`<section class="event-banner"><button class="event-banner-button boss-banner124" onclick="go('ボスバトル')"><img src="art/boss-banner124.webp?v=130-release" alt="古代遺跡の試練" onerror="this.hidden=true;this.style.display='none'"><span>古代遺跡の試練　挑戦する ›</span></button></section>`;
 if(tab==='ボス一覧')main.innerHTML+=`<section class="event-banner"><button class="event-banner-button boss-banner124" onclick="go('スフィンクス戦')"><img src="art/boss-banner130s.webp" alt="神智のスフィンクス"><span>神智のスフィンクス　挑戦する ›</span></button></section>`;
