@@ -62,3 +62,6 @@ img.item-frame-preview123{position:static!important;inset:auto!important;transfo
 .life-recipe132 .life-preview132{display:flex;position:relative;align-items:center;justify-content:center;width:100%;height:clamp(150px,52vw,250px);overflow:hidden;isolation:isolate;background:radial-gradient(circle,#d8ac5144,transparent 65%);margin:0 0 12px;box-sizing:border-box;}
 .life-recipe132 .life-preview132 img.character-image{display:block!important;position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;aspect-ratio:auto!important;margin:0!important;float:none!important;}
 .life-recipe132 h3{margin-top:0;}
+
+.character-scene:has(img[src="art/76-1-scene.webp"]){background:#251039!important;box-shadow:none!important;}
+.character-scene img[src="art/76-1-scene.webp"]{filter:none!important;object-fit:contain!important;}
