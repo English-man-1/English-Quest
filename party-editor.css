@@ -87,3 +87,8 @@ main .home-party200 .party120>button>small{display:block!important;width:100%!im
 main .home-party200{height:auto!important;min-height:0!important;}
 
 .jp-tower-summary10,.jp-tower-floor10{padding:12px 14px!important;margin:10px 0!important}.jp-tower-summary10 progress{display:block;width:100%;margin:8px 0;accent-color:#e9c879}.jp-tower-head10{display:flex;justify-content:space-between;align-items:center;gap:8px}.jp-tower-floor10.done{border-color:#609d78}.jp-tower-floor10.done .jp-tower-head10 span{color:#8bd5a2}.jp-tower-floor10.open{border-color:#e9c879}.jp-tower-floor10.open .jp-tower-head10 span{color:#e9c879}.jp-tower-floor10.locked .jp-tower-head10 span{color:#a5afbd}.jp-tower-reward10{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;font-size:.85em}.jp-tower-reward10 span{display:inline-flex;align-items:center;gap:4px}.jp-tower-reward10 img{width:24px!important;height:24px!important;object-fit:contain}.jp-tower-floor10 button{margin:4px 0!important;padding:8px 14px!important}
+
+/* Home party name contrast */
+main .home-party200 .party120>button>small{color:#182235!important;font-weight:700!important;opacity:1!important;text-shadow:none!important;}
+
+.jp-party-art13{display:block;width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at top,#665d85,#192638);}.jp-party-art13 img{display:block;width:100%!important;height:100%!important;object-fit:contain;margin:0!important}.party-slot123 .jp-party-art13{max-width:90px}.party-row123 .jp-party-art13{width:64px;height:64px}
