@@ -77,3 +77,13 @@ main[data-tab="ホーム"] .partner-scene:has(img[src$="-scene.webp"]){backgroun
 main[data-tab="ホーム"] .partner-scene:has(img[src$="-scene.webp"]) img{filter:none!important;}
 main[data-tab="ホーム"] .home-party200 .party120{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
 main[data-tab="ホーム"] .home-party200 .party120 button{min-width:0;margin:0;}
+
+/* Home party: compact, equal-width cards directly below profile. */
+main .home-party200 .party120{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:start!important;height:auto!important;min-height:0!important;padding:0!important;}
+main .home-party200 .party120>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:6px!important;gap:6px!important;}
+main .home-party200 .party120>button>img,main .home-party200 .party120>button>.party-art129{display:block!important;width:100%!important;max-width:120px!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important;margin:0 auto!important;}
+main .home-party200 .party120 .party-art129 img{width:100%!important;height:100%!important;object-fit:contain!important;}
+main .home-party200 .party120>button>small{display:block!important;width:100%!important;max-width:none!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere;font-size:12px!important;text-align:center!important;line-height:1.35!important;}
+main .home-party200{height:auto!important;min-height:0!important;}
+
+.jp-tower-summary10,.jp-tower-floor10{padding:12px 14px!important;margin:10px 0!important}.jp-tower-summary10 progress{display:block;width:100%;margin:8px 0;accent-color:#e9c879}.jp-tower-head10{display:flex;justify-content:space-between;align-items:center;gap:8px}.jp-tower-floor10.done{border-color:#609d78}.jp-tower-floor10.done .jp-tower-head10 span{color:#8bd5a2}.jp-tower-floor10.open{border-color:#e9c879}.jp-tower-floor10.open .jp-tower-head10 span{color:#e9c879}.jp-tower-floor10.locked .jp-tower-head10 span{color:#a5afbd}.jp-tower-reward10{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;font-size:.85em}.jp-tower-reward10 span{display:inline-flex;align-items:center;gap:4px}.jp-tower-reward10 img{width:24px!important;height:24px!important;object-fit:contain}.jp-tower-floor10 button{margin:4px 0!important;padding:8px 14px!important}
