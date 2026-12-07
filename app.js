@@ -517,10 +517,6 @@ function bossShopInfo130s(o){const [k,i,c,max]=o,b=bossData130s(),weekly=max>0&&
 function bossShop130s(){const b=bossData130s();return `<h2>神智の魔石交換所</h2>${btn('← 戻る','bossShopOpen130s=false;render()')}<p>${itemImage123('magic130s')} 神智の魔石：${b.magic}個</p><p>週間商品は月曜0時（日本時間）更新</p>`+BOSS_SHOP124.map(o=>{const x=bossShopInfo130s(o);return `<section><h3>${o[0]==='golem'?characterArt(73,false):o[0]==='core'?itemImage123('core130s'):o[1]>=0?itemIcon123(o[0]==='frame'?17:o[1]):o[0]==='crystal'?itemImage123('crystal'):''} ${x.name}</h3><p>魔石 ${o[2]}個 / ${x.weekly?'今週 ':''}${Number.isFinite(x.left)?'残り '+x.left:'交換制限なし'}</p>${x.blocked?(o[0]==='core'&&!s.chars[73]?.owned?'スフィンクス獲得後に交換可能':o[0]==='core'?'育成素材上限到達':'獲得済み'):!x.left?'交換上限到達':b.magic<o[2]?'魔石不足':btn('交換',"bossBuy130s('"+o[0]+"')")}</section>`}).join('');}
 function bossBuy130s(k){const o=BOSS_SHOP124.find(x=>x[0]===k);if(!o)return;let b=bossData130s(),x=bossShopInfo130s(o);if(x.blocked||!x.left||b.magic<o[2])return;if(!confirm(x.name+'を魔石'+o[2]+'個で交換しますか？'))return;b=bossData130s();x=bossShopInfo130s(o);if(x.blocked||!x.left||b.magic<o[2])return;const i=o[1];b.magic-=o[2];b.shop??={};if(o[3])b.shop[x.key]=(b.shop[x.key]||0)+1;if(k==='frame'){s.decorations[17]=true;s.activeFrame=17;}else if(k==='golem'){s.chars[73].owned=true;}else if(k==='core'){s.chars[73].copies++;}else if(k==='crystal'){s.stones+=10;}else if(k==='ticket'){s.pendingFriends??=[];s.pendingFriends.push(0);s.tickets=s.pendingFriends.length;s.rewardSequence=(s.rewardSequence||0)+1;}else{s.inventory[i]=(s.inventory[i]||0)+1;}save();render();}
 
-migrateShards125(s);s.profile=profileData();migrateFrames123();save();
-if(grantTowerCharacter130())save();
-render();
-try{if(localStorage.getItem('eq-daily-popup-day')!==day()){showDaily(s.loginDates.includes(day())?'missions':'login');localStorage.setItem('eq-daily-popup-day',day())}}catch(e){console.warn('Daily overview unavailable',e)}
 
 
 window.eqAdminBalances=()=>({coins:s.coins,stones:s.stones,tickets:(s.pendingFriends||[]).length});
@@ -834,3 +830,11 @@ function partner(i){unifiedLeader17(i)}
 function jpPartyToggle200(i){party(i+1000)}
 function jpBuddy200(i){if(i!==null)unifiedLeader17(i+1000)}
 function homeParties200(){const ids=unifiedParty17(),ordered=ids.length===3?[ids[1],ids[0],ids[2]]:ids;return '<section class="home-party200"><h3>パーティ</h3><div class="party120">'+ordered.map(i=>`<button onclick="${i>=1000?'jpOpenUI8('+(i-1000)+');go(\'仲間\')':'openCharacter('+i+')'}">${unifiedArt17(i)}<small>${unifiedName17(i)}</small></button>`).join('')+'</div></section>';}
+
+
+// Initialize only after all game data and UI declarations are ready.
+migrateShards125(s);s.profile=profileData();migrateFrames123();save();
+if(grantTowerCharacter130())save();
+unifiedParty17();save();render();
+try{if(localStorage.getItem('eq-daily-popup-day')!==day()){showDaily(s.loginDates.includes(day())?'missions':'login');localStorage.setItem('eq-daily-popup-day',day())}}catch(e){console.warn('Daily overview unavailable',e)}
+
