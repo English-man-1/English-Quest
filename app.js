@@ -534,8 +534,17 @@ window.eqApplyAdminGrant=function(id,kind,amount){
  return window.eqAdminBalances();
 };
 
-window.eqAdminEvolutionTargets=()=>s.chars.flatMap((c,i)=>c.owned&&!c.evolved&&CHARACTERS[i]?[{i,name:name(i),art:characterArt(i)}]:[]);
-window.eqApplyAdminEvolution=function(i){if(!Number.isInteger(i)||!s.chars[i]?.owned||s.chars[i].evolved)throw Error('進化対象が無効です');performEvolution(i,true);};
+// Keep the existing numeric admin API; Japanese IDs occupy a separate range.
+const ADMIN_JP_EVOLUTION_OFFSET=100000;
+window.eqAdminEvolutionTargets=()=>[
+ ...s.chars.flatMap((c,i)=>c.owned&&!c.evolved&&CHARACTERS[i]?[{i,name:name(i),art:characterArt(i)}]:[]),
+ ...JP_CHARS200.flatMap((c,i)=>jpRoster200()[i]&&!jpRoster200()[i].evolved?[{i:ADMIN_JP_EVOLUTION_OFFSET+i,name:jpName200(i),art:jpArt200(i,false)}]:[])
+];
+window.eqApplyAdminEvolution=function(i){
+ if(!Number.isInteger(i))throw Error('進化対象が無効です');
+ if(i>=ADMIN_JP_EVOLUTION_OFFSET){const j=i-ADMIN_JP_EVOLUTION_OFFSET,a=jpRoster200()[j];if(!JP_CHARS200[j]||!a||a.evolved)throw Error('進化対象が無効です');a.evolved=true;try{save()}catch(e){a.evolved=false;throw e}render();return;}
+ if(!s.chars[i]?.owned||s.chars[i].evolved)throw Error('進化対象が無効です');performEvolution(i,true);
+};
 
 const BOSS_SHOP124=[['book0',0,5,0],['book1',1,15,0],['book2',2,35,0],['book6',6,60,10],['book7',7,100,5],['book8',8,150,3],['crystal',-1,50,5],['ticket',-2,200,10],['frame',15,500,1],['golem',-3,1000,1],['core',-4,200,5]];
 function bossWeek124(now=Date.now()){const d=new Date(now+9*3600000);d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);}
