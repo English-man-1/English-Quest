@@ -8,7 +8,7 @@ img.item-frame-preview123{position:static!important;inset:auto!important;transfo
 
 .boss-difficulty124{--tier:#79b99b;border:1px solid var(--tier);border-left:4px solid var(--tier);border-radius:14px;padding:14px;margin:12px 0;background:#202b3c;color:#eef3fa}.boss-tier124-1{--tier:#75b7ef}.boss-tier124-2{--tier:#b9a0f3}.boss-tier124-3{--tier:#f0b76b}.boss-tier124-4{--tier:#f18a8a}.boss-difficulty-head124,.boss-record124{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.boss-difficulty-head124 h3{color:var(--tier);margin:0;font-size:1.2rem}.boss-status124{font-size:.75rem;border:1px solid #69788e;border-radius:20px;padding:4px 9px}.boss-metrics124{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.boss-metrics124 div,.boss-reward124{background:#162132;border-radius:8px;padding:9px}.boss-metrics124 small,.boss-metrics124 strong{display:block}.boss-metrics124 strong{font-size:1.15rem;font-variant-numeric:tabular-nums}.boss-reward124{margin:6px 0;font-size:.85rem}.boss-reward124 strong{color:#f1d18a}.boss-reward124 p{margin:5px 0 0;overflow-wrap:anywhere}.boss-claimed124 strong{color:#b0c4b9}.boss-record124{font-size:.8rem;margin:12px 0;color:#c3cddd}.boss-difficulty124>button{width:100%;min-height:44px;margin:0}
 
-.boss-banner124{min-height:48px;height:auto!important}.boss-banner124 span{display:block}.boss-stage124{background:center/cover no-repeat url("art/boss-arena124.webp")}.boss-stage124 img{object-fit:contain}
+.boss-banner124{min-height:48px;height:auto!important}.boss-banner124 span{display:block}.boss-stage124{background:center/cover no-repeat url("art/bosses/boss-arena124.webp")}.boss-stage124 img{object-fit:contain}
 
 /* v1.2.5 Dev1: home party name contrast */
 .party120.character-scene > button > small {color:#182235!important;font-weight:700;text-shadow:none;}
@@ -63,8 +63,8 @@ img.item-frame-preview123{position:static!important;inset:auto!important;transfo
 .life-recipe132 .life-preview132 img.character-image{display:block!important;position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;aspect-ratio:auto!important;margin:0!important;float:none!important;}
 .life-recipe132 h3{margin-top:0;}
 
-.character-scene:has(img[src="art/76-1-scene.webp"]){background:#251039!important;box-shadow:none!important;}
-.character-scene img[src="art/76-1-scene.webp"]{filter:none!important;object-fit:contain!important;}
+.character-scene:has(img[src="art/english/76-1-scene.webp"]){background:#251039!important;box-shadow:none!important;}
+.character-scene img[src="art/english/76-1-scene.webp"]{filter:none!important;object-fit:contain!important;}
 
 /* dev14: scoped subject navigation */
 .subject-intro14{font-size:.9em;}
@@ -94,10 +94,10 @@ main .home-party200 .party120>button>small{color:#182235!important;font-weight:7
 .jp-party-art13{display:block;width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at top,#665d85,#192638);}.jp-party-art13 img{display:block;width:100%!important;height:100%!important;object-fit:contain;margin:0!important}.party-slot123 .jp-party-art13{max-width:90px}.party-row123 .jp-party-art13{width:64px;height:64px}
 
 .adventure-world201 img{width:100%;height:180px;object-fit:cover;object-position:center 55%;border-radius:12px}.adventure-world201 button{width:100%}
-.adv-map201{position:relative;width:100%;height:1800px;background:url('art/adventure-map201.webp') center/100% 100% no-repeat;border-radius:16px;overflow:hidden}.adv-node201{position:absolute;transform:translate(-50%,50%);width:64px;min-height:44px;border:2px solid #9b9b87;border-radius:50%;background:linear-gradient(#777e72,#3f4940);color:white;font-weight:bold;box-shadow:0 5px 0 #30392e;display:flex;align-items:center;justify-content:center;flex-direction:column}.adv-node201.available{border-color:#c3ffac;box-shadow:0 0 20px #91ff78,0 5px 0 #365b32}.adv-node201.boss{width:90px;background:transparent;border:0;box-shadow:none}.adv-node201.boss img{width:90px;height:90px;object-fit:contain;filter:brightness(0)}.adv-node201.boss span{background:#263b2b;border-radius:8px;padding:3px}.adv-node201:disabled{opacity:1}
+.adv-map201{position:relative;width:100%;height:1800px;background:url('art/adventure/adventure-map201.webp') center/100% 100% no-repeat;border-radius:16px;overflow:hidden}.adv-node201{position:absolute;transform:translate(-50%,50%);width:64px;min-height:44px;border:2px solid #9b9b87;border-radius:50%;background:linear-gradient(#777e72,#3f4940);color:white;font-weight:bold;box-shadow:0 5px 0 #30392e;display:flex;align-items:center;justify-content:center;flex-direction:column}.adv-node201.available{border-color:#c3ffac;box-shadow:0 0 20px #91ff78,0 5px 0 #365b32}.adv-node201.boss{width:90px;background:transparent;border:0;box-shadow:none}.adv-node201.boss img{width:90px;height:90px;object-fit:contain;filter:brightness(0)}.adv-node201.boss span{background:#263b2b;border-radius:8px;padding:3px}.adv-node201:disabled{opacity:1}
 .adv-node201.boss.unlocked img{filter:none}.adv-node201.perfect:not(.boss){background:linear-gradient(#e9c65e,#a57924);border-color:#ffe6a0}.adv-node201 small,.adv-stars{color:#f5c84b}.adv-boss-art{display:block;width:min(65%,240px);height:180px;object-fit:contain;margin:auto}.adv-choice{display:block;width:100%;margin:10px 0;white-space:normal}.adv-stars{animation:advPop201 .5s ease-out}@keyframes advPop201{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
 
 /* Uniform map labels */
 .adv-map201 .adv-node201{box-sizing:border-box;padding:3px!important;white-space:nowrap;min-width:0;gap:2px;line-height:1.15;font-size:14px}.adv-map201 .adv-node201:not(.boss){width:64px;height:70px;min-height:70px}.adv-map201 .adv-node201 span{display:block;white-space:nowrap!important;word-break:keep-all;overflow-wrap:normal;font-size:14px;line-height:1.2;flex-shrink:0}.adv-map201 .adv-node201.boss span{padding:5px 8px}.adv-map201 .adv-node201 small{white-space:nowrap;font-size:11px;line-height:1.1}
 
-.adv-map201.adv-map203{background-image:url(art/adventure-map203.webp)}
+.adv-map201.adv-map203{background-image:url(art/adventure/adventure-map203.webp)}
