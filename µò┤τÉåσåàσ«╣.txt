@@ -1,0 +1,5 @@
+素材整理版（2.0.3ベース）
+召喚用新素材を追加。召喚UI・演出は未実装。
+既存サイトの不足ファイルは別途必要です。
+style.css, manifest.json, dictionary-meta.js, offline.js, admin-auth.js, icon.svg および旧キャラクター等の素材。
+旧artフォルダを削除する前に必ずバックアップしてください。
