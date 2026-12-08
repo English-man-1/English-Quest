@@ -99,3 +99,5 @@ main .home-party200 .party120>button>small{color:#182235!important;font-weight:7
 
 /* Uniform map labels */
 .adv-map201 .adv-node201{box-sizing:border-box;padding:3px!important;white-space:nowrap;min-width:0;gap:2px;line-height:1.15;font-size:14px}.adv-map201 .adv-node201:not(.boss){width:64px;height:70px;min-height:70px}.adv-map201 .adv-node201 span{display:block;white-space:nowrap!important;word-break:keep-all;overflow-wrap:normal;font-size:14px;line-height:1.2;flex-shrink:0}.adv-map201 .adv-node201.boss span{padding:5px 8px}.adv-map201 .adv-node201 small{white-space:nowrap;font-size:11px;line-height:1.1}
+
+.adv-map201.adv-map203{background-image:url(art/adventure-map203.webp)}
