@@ -9,13 +9,14 @@ function page204(){const n=s.pendingFriends.length,f=s.ticket5_130||0;return `<h
 function result204(results){
  const d=document.createElement('dialog');d.className='result204';
  const r=Math.max(...results.map(x=>char204(x)[1]));
- d.style.setProperty('--glow204',['','#ddd','#48df88','#54aaff','#b66bff','#ffd15a'][r]);
- let timer, revealed=false;
- const reveal=()=>{if(revealed)return;revealed=true;clearTimeout(timer);d.classList.remove('playing204');d.innerHTML=`<h2>召喚結果</h2><div class="cards204 ${results.length===1?'single204':''}">${results.map(x=>`<div class="card204 r${char204(x)[1]}">${art204(x)}<strong>${char204(x)[0]}</strong><span>${'★'.repeat(char204(x)[1])}</span><small>${x.label}</small></div>`).join('')}</div><button type="button" class="close204">閉じる</button>`;d.querySelector('.close204').addEventListener('click',()=>d.close());};
- d.addEventListener('close',()=>{clearTimeout(timer);d.remove()});
+ d.style.setProperty('--glow204','#eef5ff');
+ const finalGlow=['','#ddd','#48df88','#54aaff','#b66bff','#ffd15a'][r];
+ let timer, colorTimer, chargeTimer, revealed=false;
+ const reveal=()=>{if(revealed)return;revealed=true;clearTimeout(timer);clearTimeout(colorTimer);clearTimeout(chargeTimer);d.classList.remove('playing204');d.innerHTML=`<h2>召喚結果</h2><div class="cards204 ${results.length===1?'single204':''}">${results.map(x=>`<div class="card204 r${char204(x)[1]}">${art204(x)}<strong>${char204(x)[0]}</strong><span>${'★'.repeat(char204(x)[1])}</span><small>${x.label}</small></div>`).join('')}</div><button type="button" class="close204">閉じる</button>`;d.querySelector('.close204').addEventListener('click',()=>d.close());};
+ d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(colorTimer);clearTimeout(chargeTimer);d.remove()});
  d.addEventListener('cancel',e=>{if(!revealed){e.preventDefault();reveal()}});
  document.body.append(d);d.showModal();
  if(preferences().lightweight||s.summonEffects===false||matchMedia('(prefers-reduced-motion: reduce)').matches){reveal();return;}
- d.classList.add('playing204');d.innerHTML=`<button type="button" class="skip204">SKIP ››</button><div class="charge204"><div class="aura204"></div><div class="ring204"></div><div class="ring204 second204"></div><img src="art/summon/crystal.webp" alt=""><div class="sparks204">${Array.from({length:24},(_,i)=>`<i style="--a:${i*15}deg;--delay:${(i%6)*.13}s"></i>`).join('')}</div><div class="burst204"></div></div><p class="chargeText204">魔力を解放中…</p>`;
- const skip=d.querySelector('.skip204');const finish=e=>{e.preventDefault();e.stopPropagation();reveal()};skip.addEventListener('click',finish);skip.addEventListener('pointerup',finish);skip.addEventListener('touchend',finish,{passive:false});timer=setTimeout(reveal,4000);
+ d.classList.add('playing204');d.innerHTML=`<button type="button" class="skip204">SKIP ››</button><div class="charge204"><div class="aura204"></div><div class="ring204"></div><div class="ring204 second204"></div><img src="art/summon/crystal.webp" alt=""><div class="sparks204">${Array.from({length:24},(_,i)=>`<i style="--a:${i*15}deg;--delay:${(i%6)*.13}s"></i>`).join('')}</div><div class="burst204"></div></div><p class="chargeText204">魔力を充填中…</p>`;
+ const skip=d.querySelector('.skip204');const finish=e=>{e.preventDefault();e.stopPropagation();reveal()};skip.addEventListener('click',finish);skip.addEventListener('pointerup',finish);skip.addEventListener('touchend',finish,{passive:false});chargeTimer=setTimeout(()=>{if(!revealed)d.querySelector('.chargeText204').textContent='魔力を集中中…'},1500);colorTimer=setTimeout(()=>{if(revealed)return;d.style.setProperty('--glow204',finalGlow);d.classList.add('colorReveal204');d.querySelector('.chargeText204').textContent='魔力を解放中…'},2500);timer=setTimeout(reveal,4000);
 }
