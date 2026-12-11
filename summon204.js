@@ -1,4 +1,4 @@
-function pool204(r,five=false){return [...(five?FIVE_SUMMON_IDS130:summonIds()).filter(i=>CHARACTERS[i][1]===r).map(i=>({i,jp:false})),...JP_CHARS200.map((c,i)=>({i,jp:true})).filter(x=>(x.i<17||(x.i>=19&&x.i!==24))&&JP_CHARS200[x.i][1]===r)];}
+function pool204(r,five=false){return [...(five?FIVE_SUMMON_IDS130:summonIds()).filter(i=>CHARACTERS[i][1]===r).map(i=>({i,jp:false})),...JP_CHARS200.map((c,i)=>({i,jp:true})).filter(x=>(x.i<17||(x.i>=19&&x.i!==24&&x.i!==25))&&JP_CHARS200[x.i][1]===r)];}
 function char204(x){return (x.jp?JP_CHARS200:CHARACTERS)[x.i]}
 function owned204(x){return x.jp?!!jpRoster200()[x.i]:s.chars[x.i].owned}
 function art204(x){return x.jp?jpArt200(x.i,false,120):characterArt(x.i,false)}
