@@ -185,7 +185,7 @@ function readNotice(id){s.readNotices??=[];if(!s.readNotices.includes(id))s.read
 
 function syncRewardTickets(){s.rewardClaims??={};s.pendingFriends??=[];let changed=false;function award(key,n){if(s.rewardClaims[key])return;s.rewardClaims[key]=true;for(let j=0;j<n;j++){s.rewardSequence=(s.rewardSequence||0)+1;s.pendingFriends.push(0)}changed=true}for(const [date,d] of Object.entries(s.daily))if(d.bonus)award('daily:'+date,1);for(const [n,k] of [[100,2],[500,3],[1000,5]])if(s.history.length>=n)award('total:'+n,k);for(const t of TITLES)if(s.titles[t.id])award('title:'+t.id,t.major?MAJOR_TICKETS[t.stage]:1);s.tickets=s.pendingFriends.length;return changed}
 const SUMMON_RATES=Object.freeze([40,30,19,10,1]);
-function shardRate125(i){return [0,1,3,5,15,50][CHARACTERS[i][1]]||0;}
+function shardRate125(i){return starShardRate303(CHARACTERS[i][1]);}
 function migrateShards125(d){if(!Number.isSafeInteger(d.starShards)||d.starShards<0)d.starShards=0;for(const i of summonIds()){const a=d.chars[i];if(!a?.owned||!Number.isSafeInteger(a.copies)||!Number.isInteger(a.breaks)||a.breaks<0||a.breaks>5)continue;const extra=Math.max(0,a.copies-(5-a.breaks));if(extra){a.copies-=extra;d.starShards+=extra*shardRate125(i);}}}
 function grantSummon125(i){const a=s.chars[i];if(!a.owned){a.owned=true;return 'NEW';}if(a.copies+a.breaks<5){a.copies++;return '限界突破素材 +1';}const gain=shardRate125(i);s.starShards+=gain;return '星の欠片 +'+gain;}
 function summonIds(){return CHARACTERS.map((c,i)=>i).filter(i=>![25,50,51,52,55,56,72,73,74,75,76,82].includes(i));}
@@ -550,12 +550,29 @@ window.eqApplyAdminGrant=function(id,kind,amount){
 const ADMIN_JP_EVOLUTION_OFFSET=100000;
 window.eqAdminEvolutionTargets=()=>[
  ...s.chars.flatMap((c,i)=>c.owned&&!c.evolved&&CHARACTERS[i]?[{i,name:name(i),art:characterArt(i)}]:[]),
- ...JP_CHARS200.flatMap((c,i)=>jpRoster200()[i]&&!jpRoster200()[i].evolved?[{i:ADMIN_JP_EVOLUTION_OFFSET+i,name:jpName200(i),art:jpArt200(i,false)}]:[])
+ ...JP_CHARS200.flatMap((c,i)=>jpRoster200()[i]&&!jpRoster200()[i].evolved?[{i:ADMIN_JP_EVOLUTION_OFFSET+i,name:jpName200(i),art:jpArt200(i,false)}]:[]),
+ ...INFO_CHARACTERS300.flatMap((c,j)=>infoState300(j+2000)&&!infoState300(j+2000).evolved?[{i:200000+j,name:infoName300(j+2000),art:infoArt300(j+2000)}]:[])
 ];
 window.eqApplyAdminEvolution=function(i){
  if(!Number.isInteger(i))throw Error('進化対象が無効です');
+ if(i>=200000){const j=i-200000,a=infoState300(j+2000);if(!INFO_CHARACTERS300[j]||!a||a.evolved)throw Error("進化対象が無効です");a.evolved=true;try{save()}catch(e){a.evolved=false;throw e}render();return;}
  if(i>=ADMIN_JP_EVOLUTION_OFFSET){const j=i-ADMIN_JP_EVOLUTION_OFFSET,a=jpRoster200()[j];if(!JP_CHARS200[j]||!a||a.evolved)throw Error('進化対象が無効です');a.evolved=true;try{save()}catch(e){a.evolved=false;throw e}render();return;}
  if(!s.chars[i]?.owned||s.chars[i].evolved)throw Error('進化対象が無効です');performEvolution(i,true);
+};
+
+window.eqAdminCharacterTargets=()=>[
+ ...CHARACTERS.map((c,i)=>({i,name:c[0],rarity:c[1],subject:'英語'})),
+ ...JP_CHARS200.map((c,i)=>({i:100000+i,name:c[0],rarity:c[1],subject:'国語'})),
+ ...INFO_CHARACTERS300.map((c,i)=>({i:200000+i,name:c.name,rarity:c.rarity,subject:'情報Ⅰ'}))
+];
+window.eqApplyAdminCharacter=function(i,evolved,level,breaks){
+ const t=window.eqAdminCharacterTargets().find(t=>t.i===i);
+ if(!t||typeof evolved!=='boolean'||!Number.isInteger(breaks)||breaks<0||breaks>5||!Number.isInteger(level)||level<1||level>(t.rarity+Number(evolved)+1)*10+[0,5,10,15,25,30][breaks])throw Error('設定値が無効です');
+ const roster=i>=200000?infoOwned300():i>=100000?jpRoster200():s.chars;
+ const key=i>=200000?INFO_CHARACTERS300[i-200000].id:i>=100000?i-100000:i;
+ const old=roster[key];if(old&&(i>=100000||old.owned))throw Error('既に獲得済みです');
+ roster[key]={xp:total130(level),count:0,copies:0,breaks,evolved,owned:true};
+ try{save()}catch(e){if(old===undefined)delete roster[key];else roster[key]=old;throw e}render();
 };
 
 const BOSS_SHOP124=[['book0',0,5,0],['book1',1,15,0],['book2',2,35,0],['book6',6,60,10],['book7',7,100,5],['book8',8,150,3],['crystal',-1,50,5],['ticket',-2,200,10],['frame',15,500,1],['golem',-3,1000,1],['core',-4,200,5]];
@@ -723,7 +740,7 @@ var JP_CHARS200=[['おむすびころりんねずみ',1,'🐭'],['舌切り雀',
 function jpRoster200(){const roster=s.jpRoster200??={};if(s.jpGrowth204!==1){for(const [i,a] of Object.entries(roster)){if(!a||!JP_CHARS200[i])continue;const max=(JP_CHARS200[i][1]+Number(!!a.evolved)+1)*10+([0,5,10,15,25,30][a.breaks]||0),old=Math.max(0,Number(a.xp)||0),lv=Math.min(max,1+Math.floor(old/50));a.xp=total130(lv)+(lv<max?Math.floor((old%50)*need130(lv)/50):Math.max(0,old-(lv-1)*50));}s.jpGrowth204=1;}return roster;}
 function jpSummonSwitch200(v){jpSummonSubject200=v;jpSummonResults200=[];render();}
 function jpSummonTabs200(){return '<section>'+btn('英語召喚',"jpSummonSwitch200('英語')",jpSummonSubject200==='英語'?'active':'')+btn('国語召喚',"jpSummonSwitch200('国語')",jpSummonSubject200==='国語'?'active':'')+'</section>';}
-function jpDraw200(n){if(![1,10].includes(n)||s.pendingFriends.length<n)return;const roster=jpRoster200();jpSummonResults200=[];for(let j=0;j<n;j++){let x=Math.random()*100,r=1;while(r<5&&x>=SUMMON_RATES[r-1]){x-=SUMMON_RATES[r-1];r++;}const ids=JP_CHARS200.map((c,i)=>i).filter(i=>(i<17||(i>=19&&i!==24&&i!==25))&&JP_CHARS200[i][1]===r),i=ids[Math.floor(Math.random()*ids.length)];const fresh=!roster[i];let label="NEW";const a=roster[i]??=( {copies:0,xp:0,count:0,breaks:0,evolved:false} );if(!fresh){if(a.copies+a.breaks<5){a.copies++;label="限界突破素材 +1";}else {const gain=[0,1,2,3,5,10][r];s.starShards=(s.starShards||0)+gain;label="星の欠片 +"+gain;}}jpSummonResults200.push({i,label});}s.pendingFriends.splice(0,n);s.tickets=s.pendingFriends.length;scheduleSummonExpiry();save();render();if(!preferences().lightweight&&s.summonEffects!==false)showSummon110(jpSummonResults200,JP_CHARS200);}
+function jpDraw200(n){if(![1,10].includes(n)||s.pendingFriends.length<n)return;const roster=jpRoster200();jpSummonResults200=[];for(let j=0;j<n;j++){let x=Math.random()*100,r=1;while(r<5&&x>=SUMMON_RATES[r-1]){x-=SUMMON_RATES[r-1];r++;}const ids=JP_CHARS200.map((c,i)=>i).filter(i=>(i<17||(i>=19&&i!==24&&i!==25))&&JP_CHARS200[i][1]===r),i=ids[Math.floor(Math.random()*ids.length)];const fresh=!roster[i];let label="NEW";const a=roster[i]??=( {copies:0,xp:0,count:0,breaks:0,evolved:false} );if(!fresh){if(a.copies+a.breaks<5){a.copies++;label="限界突破素材 +1";}else {const gain=starShardRate303(r);s.starShards=(s.starShards||0)+gain;label="星の欠片 +"+gain;}}jpSummonResults200.push({i,label});}s.pendingFriends.splice(0,n);s.tickets=s.pendingFriends.length;scheduleSummonExpiry();save();render();if(!preferences().lightweight&&s.summonEffects!==false)showSummon110(jpSummonResults200,JP_CHARS200);}
 function jpSummonPage200(){expireSummonResults();const roster=jpRoster200(),ids=JP_CHARS200.map((c,i)=>i).filter(i=>i<17||(i>=19&&i!==24&&i!==25)),n=s.pendingFriends.length,owned=ids.filter(i=>roster[i]).length;return `<h2>仲間召喚</h2><section><img src="art/summon/summon-normal130.webp" alt="通常召喚" style="width:100%;height:auto;border-radius:10px"><h3>召喚報酬チケット ${n} 枚</h3><p>クリスタル ${s.stones} 個 ／ 星の欠片 ${s.starShards||0} 個</p><p>限界突破に必要な素材が揃った仲間の余剰分は星の欠片に変換されます。</p><p>学習やシリアルコードで獲得した無料チケットで仲間を抽選します。</p><p>獲得した仲間 ${owned} / ${ids.length}</p>${n>=1?btn('単発召喚（1枚）','jpDraw200(1)'):'<p>召喚チケットがありません。</p>'}${n>=10?btn('10連召喚（10枚）','jpDraw200(10)'):'<p>10連に必要なチケット：'+n+'/10</p>'}</section>${sharedSummonResults200(jpSummonResults200,true)}<section><details><summary>提供割合・召喚ラインナップ</summary><p>各回独立抽選・同じレアリティ内は均等確率です。10連も確定枠はありません。</p>${[1,2,3,4,5].map(r=>{const group=ids.filter(i=>JP_CHARS200[i][1]===r);return `<h3><span class="gold">${'★'.repeat(r)}</span> · 排出確率 ${SUMMON_RATES[r-1]}% · ${group.filter(i=>roster[i]).length}/${group.length} 発見済み</h3><div class="roster-grid">${group.map(i=>`<div class="roster-card"><div class="roster-art character-scene">${roster[i]?jpArt200(i,false,96):'<span class="character-placeholder">？</span>'}</div><strong>${roster[i]?JP_CHARS200[i][0]:'？？？'}</strong></div>`).join('')}</div>`}).join('')}</details></section><section><h3>チケット獲得条件</h3><p>デイリー全達成：1枚</p><p>累計100問：2枚／500問：3枚／1000問：5枚</p><p>実績解除：各1枚</p><p>シリアルコード：<button onclick="go('シリアルコード')">入力する</button></p></section><section><h3>クリスタル交換</h3><p>クリスタル5個で育成アイテム1個</p>${btn('育成アイテムと交換','crystalItem()')}</section>`;}
 
 var jpPartySubject200='英語';
